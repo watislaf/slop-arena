@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Panic</title>
+<style>
+body{margin:0;height:100vh;overflow:hidden;background:#050508;color:#f3f3f6;font:900 32px ui-monospace,Menlo,monospace;touch-action:manipulation;user-select:none}
+#p{position:absolute;width:64px;height:64px;padding:0;border:0;background:#ff2e5f;cursor:pointer}
+#t{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:24px}
+</style>
+<div id="t">Tap the red pixel</div>
+<button id="p" aria-label="The red pixel"></button>
+<script>
+// The whole example game. Copy the folder and make something better.
+const pixel = document.getElementById('p'), text = document.getElementById('t');
+let score = 0, timer;
+function move() {
+  pixel.style.left = Math.random() * (innerWidth - 64) + 'px';
+  pixel.style.top = Math.random() * (innerHeight - 64) + 'px';
+}
+function lose() {
+  text.textContent = `It got away. You caught ${score}. Tap it to try again.`;
+  score = 0;
+}
+pixel.onpointerdown = () => {
+  clearTimeout(timer);
+  text.textContent = ++score;
+  move();
+  timer = setTimeout(lose, Math.max(420, 1500 * 0.94 ** score));
+};
+move();
+</script>
+</html>
